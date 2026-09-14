@@ -26,8 +26,8 @@ let pool=[], idx=0, current="1";
 const $=id=>document.getElementById(id), sel=$("lesson"), card=$("card");
 sel.innerHTML=DATA.map(x=>`<option value="${x.lesson}">Lección ${x.lesson} (${x.cards.length})</option>`).join("")+
 `<option value="all">Todas las lecciones (310)</option>`;
-function load(reset=true){current=sel.value; pool=current==="all"?DATA.flatMap(x=>x.cards.map(c=>({...c,lesson:x.lesson}))):DATA.find(x=>String(x.lesson)===current).cards.map(c=>({...c,lesson:+current}));if(reset)idx=0;render();}
-function render(){if(!pool.length)return; let c=pool[idx]; card.classList.remove("flip");$("hanzi").textContent=c.hanzi;$("pinyin").textContent=c.pinyin;$("meaning").textContent=c.es;$("tag").textContent="Lección "+c.lesson;$("count").textContent=(idx+1)+" / "+pool.length;}
+function load(reset=true){current=sel.value; pool=current==="all"?DATA.flatMap(x=>x.cards.map(c=>({...c,lesson:x.lesson}))):DATA.find(x=>String(x.lesson)===current).cards.map(c=>({...c,lesson:+current}));if(reset)idx=0;render();
+function render(){if(!pool.length)return;let c=pool[idx];$("hanzi").textContent=c.hanzi;$("pinyin").innerHTML=c.pinyin+' <button onclick="event.stopPropagation();speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(c.hanzi);u.lang=\'zh-CN\';u.rate=0.8;speechSynthesis.speak(u)">🔊</button>';$("spanish").textContent=c.spanish;$("tag").textContent="Lección "+c.lesson;}
 card.onclick=()=>card.classList.toggle("flip");
 $("next").onclick=()=>{idx=(idx+1)%pool.length;render()};$("prev").onclick=()=>{idx=(idx-1+pool.length)%pool.length;render()};
 $("shuffle").onclick=()=>{for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}idx=0;render()};
